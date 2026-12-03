@@ -1,0 +1,3452 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/road/protos/CurvedRoadSegment.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/road/protos/RoadLine.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/road/protos/StraightRoadSegment.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/road/protos/RoadIntersection.proto"
+IMPORTABLE EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/vehicles/protos/bmw/BmwX5.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/devices/sick/protos/SickLms291.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/buildings/protos/BuildingUnderConstruction.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/buildings/protos/CommercialBuilding.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/buildings/protos/UBuilding.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/buildings/protos/Hotel.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/buildings/protos/TheThreeTowers.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/buildings/protos/CyberboticsTower.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/buildings/protos/BigGlassTower.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/buildings/protos/Auditorium.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/buildings/protos/Museum.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/buildings/protos/ResidentialBuilding.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/buildings/protos/FastFoodRestaurant.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/trees/protos/Oak.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/trees/protos/Pine.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/trees/protos/Cypress.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/trees/protos/Sassafras.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/trees/protos/BigSassafras.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/road/protos/Crossroad.proto"
+IMPORTABLE EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/vehicles/protos/toyota/ToyotaPrius.proto"
+IMPORTABLE EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/vehicles/protos/citroen/CitroenCZero.proto"
+IMPORTABLE EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/vehicles/protos/range_rover/RangeRoverSportSVRSimple.proto"
+IMPORTABLE EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/vehicles/protos/bmw/BmwX5Simple.proto"
+IMPORTABLE EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/vehicles/protos/tesla/TeslaModel3.proto"
+IMPORTABLE EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/vehicles/protos/toyota/ToyotaPriusSimple.proto"
+IMPORTABLE EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/vehicles/protos/lincoln/LincolnMKZSimple.proto"
+IMPORTABLE EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/vehicles/protos/mercedes_benz/MercedesBenzSprinterSimple.proto"
+IMPORTABLE EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/vehicles/protos/tesla/TeslaModel3Simple.proto"
+IMPORTABLE EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/vehicles/protos/citroen/CitroenCZeroSimple.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/traffic/protos/CrossRoadsTrafficLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/road/protos/CrashBarrier.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/RoughPine.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/default/protos/SumoInterface.proto"
+
+WorldInfo {
+  info [
+    "Autonomous Vehicle Simulation"
+    "The simple controller example uses an on-board camera to follow the yellow road lines and a SICK sensor to avoid the obstacles."
+    "The control of the vehicle is done using the driver library."
+    "The vehicle based on the Car PROTO is modelled with realistic physics properties: motor torques, body mass, friction forces, suspensions, etc."
+  ]
+  title "City"
+  ERP 0.6
+  basicTimeStep 10
+  lineScale 1
+  contactProperties [
+    ContactProperties {
+      coulombFriction [
+        8
+      ]
+      softCFM 1e-05
+      bumpSound ""
+      rollSound ""
+      slideSound ""
+    }
+    ContactProperties {
+      material2 "CitroenCZeroWheels"
+      coulombFriction [
+        8
+      ]
+      softCFM 1e-05
+      bumpSound ""
+      rollSound ""
+      slideSound ""
+    }
+    ContactProperties {
+      material2 "ToyotaPriusWheels"
+      coulombFriction [
+        8
+      ]
+      softCFM 1e-05
+      bumpSound ""
+      rollSound ""
+      slideSound ""
+    }
+    ContactProperties {
+      material2 "LincolnMKZWheels"
+      coulombFriction [
+        8
+      ]
+      softCFM 1e-05
+      bumpSound ""
+      rollSound ""
+      slideSound ""
+    }
+    ContactProperties {
+      material2 "RangeRoverSportSVRWheels"
+      coulombFriction [
+        8
+      ]
+      softCFM 1e-05
+      bumpSound ""
+      rollSound ""
+      slideSound ""
+    }
+    ContactProperties {
+      material2 "TruckWheels"
+      coulombFriction [
+        8
+      ]
+      softCFM 1e-05
+      bumpSound ""
+      rollSound ""
+      slideSound ""
+    }
+  ]
+}
+Viewpoint {
+  orientation -0.21377968320262095 0.022663410154831795 0.9766189722148249 3.124083320096579
+  position 105.67672816342161 104.68457725344177 51.83285765482299
+  near 1
+  follow "BMW_X5"
+  followType "Mounted Shot"
+  followSmoothness 0
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+Fog {
+  color 0.38 0.35 0.32
+  visibilityRange 1000
+}
+DEF GROUND Solid {
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.8 0.8 0.8
+        baseColorMap ImageTexture {
+          url [
+            "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/vehicles/worlds/textures/ground.jpg"
+          ]
+        }
+        roughness 0.5
+        metalness 0
+        textureTransform TextureTransform {
+          scale 500 500
+        }
+      }
+      geometry DEF GROUND_PLANE Plane {
+        size 2000 2000
+      }
+    }
+  ]
+  boundingObject USE GROUND_PLANE
+  locked TRUE
+}
+BuildingUnderConstruction {
+  translation -1.12 14.93 0
+  name "building under construction(1)"
+}
+BuildingUnderConstruction {
+  translation -1.3 -1.02 0
+  name "building under construction(2)"
+}
+DEF strongright Solid {
+  translation 33.4847 -67.1943 0
+  rotation 0 0 -1 -1.3089953071795861
+  children [
+    Pose {
+      translation 1.40139e-07 -0.000103672 1.87
+      rotation 0.5771968951617173 0.577656895078166 0.5771968951617173 2.09393
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/.strong right.png"
+              ]
+            }
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            bottom FALSE
+            height 0.05
+            radius 0.5
+            side FALSE
+          }
+        }
+        Pose {
+          translation 0 0 0.011
+        }
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.5 0.5 0.5
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.02
+            radius 0.5
+            subdivision 4
+          }
+        }
+      ]
+    }
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.5 0.5 0.5
+      }
+      geometry Cylinder {
+        height 3
+        radius 0.05
+      }
+    }
+  ]
+  name "solid(22)"
+}
+DEF strongright Solid {
+  translation 94.0204 7.23386 0
+  rotation 0 0 1 1.57079
+  children [
+    Pose {
+      translation 1.40139e-07 -0.000103672 1.87
+      rotation 0.5771968951617173 0.577656895078166 0.5771968951617173 2.09393
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/.strong right.png"
+              ]
+            }
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            bottom FALSE
+            height 0.05
+            radius 0.5
+            side FALSE
+          }
+        }
+        Pose {
+          translation 0 0 0.011
+        }
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.5 0.5 0.5
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.02
+            radius 0.5
+            subdivision 4
+          }
+        }
+      ]
+    }
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.5 0.5 0.5
+      }
+      geometry Cylinder {
+        height 3
+        radius 0.05
+      }
+    }
+  ]
+  name "solid(46)"
+}
+DEF strongright Solid {
+  translation 53.9404 93.9439 0
+  rotation 0 0 1 3.14159
+  children [
+    Pose {
+      translation 1.40139e-07 -0.000103672 1.87
+      rotation 0.5771968951617173 0.577656895078166 0.5771968951617173 2.09393
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/.strong right.png"
+              ]
+            }
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            bottom FALSE
+            height 0.05
+            radius 0.5
+            side FALSE
+          }
+        }
+        Pose {
+          translation 0 0 0.011
+        }
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.5 0.5 0.5
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.02
+            radius 0.5
+            subdivision 4
+          }
+        }
+      ]
+    }
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.5 0.5 0.5
+      }
+      geometry Cylinder {
+        height 3
+        radius 0.05
+      }
+    }
+  ]
+  name "solid(47)"
+}
+DEF strongright Solid {
+  translation -33.9096 63.2939 0
+  rotation 0 0 1 -1.8325953071795862
+  children [
+    Pose {
+      translation 1.40139e-07 -0.000103672 1.87
+      rotation 0.5771968951617173 0.577656895078166 0.5771968951617173 2.09393
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/.strong right.png"
+              ]
+            }
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            bottom FALSE
+            height 0.05
+            radius 0.5
+            side FALSE
+          }
+        }
+        Pose {
+          translation 0 0 0.011
+        }
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.5 0.5 0.5
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.02
+            radius 0.5
+            subdivision 4
+          }
+        }
+      ]
+    }
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.5 0.5 0.5
+      }
+      geometry Cylinder {
+        height 3
+        radius 0.05
+      }
+    }
+  ]
+  name "solid(49)"
+}
+DEF strongright Solid {
+  translation -3.09009 -34.1564 0
+  rotation 0 0 1 -5.307179586466759e-06
+  children [
+    Pose {
+      translation 1.40139e-07 -0.000103672 1.87
+      rotation 0.5771968951617173 0.577656895078166 0.5771968951617173 2.09393
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/.strong right.png"
+              ]
+            }
+          }
+          geometry Cylinder {
+            bottom FALSE
+            height 0.05
+            radius 0.5
+            side FALSE
+          }
+        }
+        Pose {
+          translation 0 0 0.011
+        }
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.5 0.5 0.5
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.02
+            radius 0.5
+            subdivision 4
+          }
+        }
+      ]
+    }
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.5 0.5 0.5
+      }
+      geometry Cylinder {
+        height 3
+        radius 0.05
+      }
+    }
+  ]
+  name "solid(34)"
+}
+DEF strongright Solid {
+  translation 0.4778 34.1154 0
+  rotation 0 0 1 3.14159
+  children [
+    Pose {
+      translation 1.40139e-07 -0.000103672 1.87
+      rotation 0.5771968951617173 0.577656895078166 0.5771968951617173 2.09393
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/.strong right.png"
+              ]
+            }
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            bottom FALSE
+            height 0.05
+            radius 0.5
+            side FALSE
+          }
+        }
+        Pose {
+          translation 0 0 0.011
+        }
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.5 0.5 0.5
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.02
+            radius 0.5
+            subdivision 4
+          }
+        }
+      ]
+    }
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.5 0.5 0.5
+      }
+      geometry Cylinder {
+        height 3
+        radius 0.05
+      }
+    }
+  ]
+  name "solid(24)"
+}
+DEF strongright Solid {
+  translation -57.3294 -94.0638 0
+  rotation 0 0 1 -0.2618053071795865
+  children [
+    Pose {
+      translation 1.40139e-07 -0.000103672 1.87
+      rotation 0.5771968951617173 0.577656895078166 0.5771968951617173 2.09393
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/.strong right.png"
+              ]
+            }
+          }
+          geometry Cylinder {
+            bottom FALSE
+            height 0.05
+            radius 0.5
+            side FALSE
+          }
+        }
+        Pose {
+          translation 0 0 0.011
+        }
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.5 0.5 0.5
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.02
+            radius 0.5
+            subdivision 4
+          }
+        }
+      ]
+    }
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.5 0.5 0.5
+      }
+      geometry Cylinder {
+        height 3
+        radius 0.05
+      }
+    }
+  ]
+  name "solid(21)"
+}
+DEF strongright Solid {
+  translation -94.1991 -13.5145 0
+  rotation 0 0 1 -1.5708053071795867
+  children [
+    Pose {
+      translation 1.40139e-07 -0.000103672 1.87
+      rotation 0.5771968951617173 0.577656895078166 0.5771968951617173 2.09393
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/.strong right.png"
+              ]
+            }
+          }
+          geometry Cylinder {
+            bottom FALSE
+            height 0.05
+            radius 0.5
+            side FALSE
+          }
+        }
+        Pose {
+          translation 0 0 0.011
+        }
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.5 0.5 0.5
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.02
+            radius 0.5
+            subdivision 4
+          }
+        }
+      ]
+    }
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.5 0.5 0.5
+      }
+      geometry Cylinder {
+        height 3
+        radius 0.05
+      }
+    }
+  ]
+  name "solid(6)"
+}
+DEF strongleft Solid {
+  translation -1.78113 -115.881 0
+  rotation 0 0 -1 -2.8797953071795863
+  children [
+    Pose {
+      translation 1.40139e-07 -0.000103672 1.87
+      rotation 0.5771968951617173 0.577656895078166 0.5771968951617173 2.09393
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/.strong left.png"
+              ]
+            }
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            bottom FALSE
+            height 0.05
+            radius 0.5
+            side FALSE
+          }
+        }
+        Pose {
+          translation 0 0 0.011
+        }
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.5 0.5 0.5
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.02
+            radius 0.5
+            subdivision 4
+          }
+        }
+      ]
+    }
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.5 0.5 0.5
+      }
+      geometry Cylinder {
+        height 3
+        radius 0.05
+      }
+    }
+  ]
+  name "solid(28)"
+}
+DEF strongleft Solid {
+  translation -116.239 -60.8123 0
+  rotation 0 0 1 1.30899
+  children [
+    Pose {
+      translation 1.40139e-07 -0.000103672 1.87
+      rotation 0.5771968951617173 0.577656895078166 0.5771968951617173 2.09393
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/.strong left.png"
+              ]
+            }
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            bottom FALSE
+            height 0.05
+            radius 0.5
+            side FALSE
+          }
+        }
+        Pose {
+          translation 0 0 0.011
+        }
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.5 0.5 0.5
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.02
+            radius 0.5
+            subdivision 4
+          }
+        }
+      ]
+    }
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.5 0.5 0.5
+      }
+      geometry Cylinder {
+        height 3
+        radius 0.05
+      }
+    }
+  ]
+  name "solid(20)"
+}
+DEF strongleft Solid {
+  translation -89.71 49.8302 0
+  rotation 0 0 1 -5.307179586466759e-06
+  children [
+    Pose {
+      translation 1.40139e-07 -0.000103672 1.87
+      rotation 0.5771968951617173 0.577656895078166 0.5771968951617173 2.09393
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/.strong left.png"
+              ]
+            }
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            bottom FALSE
+            height 0.05
+            radius 0.5
+            side FALSE
+          }
+        }
+        Pose {
+          translation 0 0 0.011
+        }
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.5 0.5 0.5
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.02
+            radius 0.5
+            subdivision 4
+          }
+        }
+      ]
+    }
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.5 0.5 0.5
+      }
+      geometry Cylinder {
+        height 3
+        radius 0.05
+      }
+    }
+  ]
+  name "solid(10)"
+}
+DEF strongleft Solid {
+  translation -56.12 -5.9298 0
+  rotation 0 0 1 1.30899
+  children [
+    Pose {
+      translation 1.40139e-07 -0.000103672 1.87
+      rotation 0.5771968951617173 0.577656895078166 0.5771968951617173 2.09393
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/.strong left.png"
+              ]
+            }
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            bottom FALSE
+            height 0.05
+            radius 0.5
+            side FALSE
+          }
+        }
+        Pose {
+          translation 0 0 0.011
+        }
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.5 0.5 0.5
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.02
+            radius 0.5
+            subdivision 4
+          }
+        }
+      ]
+    }
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.5 0.5 0.5
+      }
+      geometry Cylinder {
+        height 3
+        radius 0.05
+      }
+    }
+  ]
+  name "solid(36)"
+}
+DEF strongleft Solid {
+  translation 55.81 8.37018 0
+  rotation 0 0 1 -1.8326053071795858
+  children [
+    Pose {
+      translation 1.40139e-07 -0.000103672 1.87
+      rotation 0.5771968951617173 0.577656895078166 0.5771968951617173 2.09393
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/.strong left.png"
+              ]
+            }
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            bottom FALSE
+            height 0.05
+            radius 0.5
+            side FALSE
+          }
+        }
+        Pose {
+          translation 0 0 0.011
+        }
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.5 0.5 0.5
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.02
+            radius 0.5
+            subdivision 4
+          }
+        }
+      ]
+    }
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.5 0.5 0.5
+      }
+      geometry Cylinder {
+        height 3
+        radius 0.05
+      }
+    }
+  ]
+  name "solid(19)"
+}
+DEF strongleft Solid {
+  translation 77.3586 -54.2013 0
+  rotation 0 0 1 2.87978
+  children [
+    Pose {
+      translation 1.40139e-07 -0.000103672 1.87
+      rotation 0.5771968951617173 0.577656895078166 0.5771968951617173 2.09393
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/.strong left.png"
+              ]
+            }
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            bottom FALSE
+            height 0.05
+            radius 0.5
+            side FALSE
+          }
+        }
+        Pose {
+          translation 0 0 0.011
+        }
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.5 0.5 0.5
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.02
+            radius 0.5
+            subdivision 4
+          }
+        }
+      ]
+    }
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.5 0.5 0.5
+      }
+      geometry Cylinder {
+        height 3
+        radius 0.05
+      }
+    }
+  ]
+  name "solid(53)"
+}
+DEF strongleft Solid {
+  translation 115.084 73.9438 0
+  rotation 0 0 -1 1.57081
+  children [
+    Pose {
+      translation 1.40139e-07 -0.000103672 1.87
+      rotation 0.5771968951617173 0.577656895078166 0.5771968951617173 2.09393
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/.strong left.png"
+              ]
+            }
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            bottom FALSE
+            height 0.05
+            radius 0.5
+            side FALSE
+          }
+        }
+        Pose {
+          translation 0 0 0.011
+        }
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.5 0.5 0.5
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.02
+            radius 0.5
+            subdivision 4
+          }
+        }
+      ]
+    }
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.5 0.5 0.5
+      }
+      geometry Cylinder {
+        height 3
+        radius 0.05
+      }
+    }
+  ]
+  name "solid(54)"
+}
+DEF strongleft Solid {
+  translation -0.0886643 116.154 0
+  rotation 0 0 -1 9.5982e-06
+  children [
+    Pose {
+      translation 1.40139e-07 -0.000103672 1.87
+      rotation 0.5771968951617173 0.577656895078166 0.5771968951617173 2.09393
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/.strong left.png"
+              ]
+            }
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            bottom FALSE
+            height 0.05
+            radius 0.5
+            side FALSE
+          }
+        }
+        Pose {
+          translation 0 0 0.011
+        }
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.5 0.5 0.5
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.02
+            radius 0.5
+            subdivision 4
+          }
+        }
+      ]
+    }
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.5 0.5 0.5
+      }
+      geometry Cylinder {
+        height 3
+        radius 0.05
+      }
+    }
+  ]
+  name "solid(55)"
+}
+DEF speed_30 Solid {
+  translation 12.7564 -115.179 0
+  rotation 0 0 -1 -2.8797953071795863
+  children [
+    Pose {
+      translation 1.40139e-07 -0.000103672 1.87
+      rotation 0.5771968951617173 0.577656895078166 0.5771968951617173 2.09393
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/.30.png"
+              ]
+            }
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            bottom FALSE
+            height 0.05
+            radius 0.5
+            side FALSE
+          }
+        }
+        Pose {
+          translation 0 0 0.011
+        }
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.5 0.5 0.5
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.02
+            radius 0.5
+          }
+        }
+      ]
+    }
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.5 0.5 0.5
+      }
+      geometry Cylinder {
+        height 3
+        radius 0.05
+      }
+    }
+  ]
+  name "solid(16)"
+}
+DEF speed_60 Solid {
+  translation -85.9894 -111.206 0
+  rotation 0 0 -1 -1.8325953071795862
+  children [
+    Pose {
+      translation 1.40139e-07 -0.000103672 1.87
+      rotation 0.5771968951617173 0.577656895078166 0.5771968951617173 2.09393
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/.60.png"
+              ]
+            }
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            bottom FALSE
+            height 0.05
+            radius 0.5
+            side FALSE
+          }
+        }
+        Pose {
+          translation 0 0 0.011
+        }
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.5 0.5 0.5
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.02
+            radius 0.5
+          }
+        }
+      ]
+    }
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.5 0.5 0.5
+      }
+      geometry Cylinder {
+        height 3
+        radius 0.05
+      }
+    }
+  ]
+  name "solid(23)"
+}
+DEF speed_50 Solid {
+  translation -107.591 32.9323 0
+  rotation 0 0 -1 -0.261795307179586
+  children [
+    Pose {
+      translation 1.40139e-07 -0.000103672 1.87
+      rotation 0.5771968951617173 0.577656895078166 0.5771968951617173 2.09393
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/.50.jpg"
+              ]
+            }
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            bottom FALSE
+            height 0.05
+            radius 0.5
+            side FALSE
+          }
+        }
+        Pose {
+          translation 0 0 0.011
+        }
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.5 0.5 0.5
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.02
+            radius 0.5
+          }
+        }
+      ]
+    }
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.5 0.5 0.5
+      }
+      geometry Cylinder {
+        height 3
+        radius 0.05
+      }
+    }
+  ]
+  name "solid(30)"
+}
+DEF speed_50 Solid {
+  translation -32.4311 73.4172 0
+  rotation 0 0 1 -2.094395307179586
+  children [
+    Pose {
+      translation 1.40139e-07 -0.000103672 1.87
+      rotation 0.5771968951617173 0.577656895078166 0.5771968951617173 2.09393
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/.50.jpg"
+              ]
+            }
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            bottom FALSE
+            height 0.05
+            radius 0.5
+            side FALSE
+          }
+        }
+        Pose {
+          translation 0 0 0.011
+        }
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.5 0.5 0.5
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.02
+            radius 0.5
+          }
+        }
+      ]
+    }
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.5 0.5 0.5
+      }
+      geometry Cylinder {
+        height 3
+        radius 0.05
+      }
+    }
+  ]
+  name "solid(43)"
+}
+DEF speed_60 Solid {
+  translation 12.5413 93.7818 0
+  rotation 0 0 1 3.14159
+  children [
+    Pose {
+      translation 1.40139e-07 -0.000103672 1.87
+      rotation 0.5771968951617173 0.577656895078166 0.5771968951617173 2.09393
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/.60.png"
+              ]
+            }
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            bottom FALSE
+            height 0.05
+            radius 0.5
+            side FALSE
+          }
+        }
+        Pose {
+          translation 0 0 0.011
+        }
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.5 0.5 0.5
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.02
+            radius 0.5
+          }
+        }
+      ]
+    }
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.5 0.5 0.5
+      }
+      geometry Cylinder {
+        height 3
+        radius 0.05
+      }
+    }
+  ]
+  name "solid(44)"
+}
+DEF speed_60 Solid {
+  translation 101.851 -39.9782 0
+  rotation 0 0 1 3.14159
+  children [
+    Pose {
+      translation 1.40139e-07 -0.000103672 1.87
+      rotation 0.5771968951617173 0.577656895078166 0.5771968951617173 2.09393
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/.60.png"
+              ]
+            }
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            bottom FALSE
+            height 0.05
+            radius 0.5
+            side FALSE
+          }
+        }
+        Pose {
+          translation 0 0 0.011
+        }
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.5 0.5 0.5
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.02
+            radius 0.5
+          }
+        }
+      ]
+    }
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.5 0.5 0.5
+      }
+      geometry Cylinder {
+        height 3
+        radius 0.05
+      }
+    }
+  ]
+  name "solid(52)"
+}
+DEF noovertake Solid {
+  translation 64.4913 93.7818 0
+  rotation 0 0 1 3.14159
+  children [
+    Pose {
+      translation 1.40139e-07 -0.000103672 1.87
+      rotation 0.5771968951617173 0.577656895078166 0.5771968951617173 2.09393
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/.noovertake.png"
+              ]
+            }
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            bottom FALSE
+            height 0.05
+            radius 0.5
+            side FALSE
+          }
+        }
+        Pose {
+          translation 0 0 0.011
+        }
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.5 0.5 0.5
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.02
+            radius 0.5
+          }
+        }
+      ]
+    }
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.5 0.5 0.5
+      }
+      geometry Cylinder {
+        height 3
+        radius 0.05
+      }
+    }
+  ]
+  name "solid(48)"
+}
+DEF speed_30 Solid {
+  translation 93.7854 -5.58495 0
+  rotation 0 0 1 1.57079
+  children [
+    Pose {
+      translation 1.40139e-07 -0.000103672 1.87
+      rotation 0.5771968951617173 0.577656895078166 0.5771968951617173 2.09393
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/.30.png"
+              ]
+            }
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            bottom FALSE
+            height 0.05
+            radius 0.5
+            side FALSE
+          }
+        }
+        Pose {
+          translation 0 0 0.011
+        }
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.5 0.5 0.5
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.02
+            radius 0.5
+          }
+        }
+      ]
+    }
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.5 0.5 0.5
+      }
+      geometry Cylinder {
+        height 3
+        radius 0.05
+      }
+    }
+  ]
+  name "solid(45)"
+}
+DEF speed_30 Solid {
+  translation -7.4346 115.926 0
+  rotation 0 0 1 -5.307179586466759e-06
+  children [
+    Pose {
+      translation 1.40139e-07 -0.000103672 1.87
+      rotation 0.5771968951617173 0.577656895078166 0.5771968951617173 2.09393
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/.30.png"
+              ]
+            }
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            bottom FALSE
+            height 0.05
+            radius 0.5
+            side FALSE
+          }
+        }
+        Pose {
+          translation 0 0 0.011
+        }
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.5 0.5 0.5
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.02
+            radius 0.5
+          }
+        }
+      ]
+    }
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.5 0.5 0.5
+      }
+      geometry Cylinder {
+        height 3
+        radius 0.05
+      }
+    }
+  ]
+  name "solid(51)"
+}
+DEF speed_60 Solid {
+  translation -88.8203 -80.6227 0
+  rotation 0 0 -1 1.30901
+  children [
+    Pose {
+      translation 1.40139e-07 -0.000103672 1.87
+      rotation 0.5771968951617173 0.577656895078166 0.5771968951617173 2.09393
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/.60.png"
+              ]
+            }
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            bottom FALSE
+            height 0.05
+            radius 0.5
+            side FALSE
+          }
+        }
+        Pose {
+          translation 0 0 0.011
+        }
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.5 0.5 0.5
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.02
+            radius 0.5
+          }
+        }
+      ]
+    }
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.5 0.5 0.5
+      }
+      geometry Cylinder {
+        height 3
+        radius 0.05
+      }
+    }
+  ]
+  name "solid(3)"
+}
+DEF speed_30 Solid {
+  translation -93.8559 2.49583 0
+  rotation 0 0 1 -1.5708053071795867
+  children [
+    Pose {
+      translation 1.40139e-07 -0.000103672 1.87
+      rotation 0.5771968951617173 0.577656895078166 0.5771968951617173 2.09393
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/.30.png"
+              ]
+            }
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            bottom FALSE
+            height 0.05
+            radius 0.5
+            side FALSE
+          }
+        }
+        Pose {
+          translation 0 0 0.011
+        }
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.5 0.5 0.5
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.02
+            radius 0.5
+          }
+        }
+      ]
+    }
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.5 0.5 0.5
+      }
+      geometry Cylinder {
+        height 3
+        radius 0.05
+      }
+    }
+  ]
+  name "solid(31)"
+}
+DEF speed_30 Solid {
+  translation -56.2159 8.82566 0
+  rotation 0 0 1 1.57079
+  children [
+    Pose {
+      translation 1.40139e-07 -0.000103672 1.87
+      rotation 0.5771968951617173 0.577656895078166 0.5771968951617173 2.09393
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/.30.png"
+              ]
+            }
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            bottom FALSE
+            height 0.05
+            radius 0.5
+            side FALSE
+          }
+        }
+        Pose {
+          translation 0 0 0.011
+        }
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.5 0.5 0.5
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.02
+            radius 0.5
+          }
+        }
+      ]
+    }
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.5 0.5 0.5
+      }
+      geometry Cylinder {
+        height 3
+        radius 0.05
+      }
+    }
+  ]
+  name "solid(35)"
+}
+DEF speed_30 Solid {
+  translation -23.5459 33.7353 0
+  rotation 0 0 1 3.14158
+  children [
+    Pose {
+      translation 1.40139e-07 -0.000103672 1.87
+      rotation 0.5771968951617173 0.577656895078166 0.5771968951617173 2.09393
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/.30.png"
+              ]
+            }
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            bottom FALSE
+            height 0.05
+            radius 0.5
+            side FALSE
+          }
+        }
+        Pose {
+          translation 0 0 0.011
+        }
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.5 0.5 0.5
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.02
+            radius 0.5
+          }
+        }
+      ]
+    }
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.5 0.5 0.5
+      }
+      geometry Cylinder {
+        height 3
+        radius 0.05
+      }
+    }
+  ]
+  name "solid(12)"
+}
+DEF speed_30 Solid {
+  translation 56.1541 -14.4347 0
+  rotation 0 0 1 -1.5708053071795867
+  children [
+    Pose {
+      translation 1.40139e-07 -0.000103672 1.87
+      rotation 0.5771968951617173 0.577656895078166 0.5771968951617173 2.09393
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/.30.png"
+              ]
+            }
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            bottom FALSE
+            height 0.05
+            radius 0.5
+            side FALSE
+          }
+        }
+        Pose {
+          translation 0 0 0.011
+        }
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.5 0.5 0.5
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.02
+            radius 0.5
+          }
+        }
+      ]
+    }
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.5 0.5 0.5
+      }
+      geometry Cylinder {
+        height 3
+        radius 0.05
+      }
+    }
+  ]
+  name "solid(17)"
+}
+DEF speed_30 Solid {
+  translation 17.7441 -33.8447 0
+  rotation 0 0 -1 8.98519e-06
+  children [
+    Pose {
+      translation 1.40139e-07 -0.000103672 1.87
+      rotation 0.5771968951617173 0.577656895078166 0.5771968951617173 2.09393
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/.30.png"
+              ]
+            }
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            bottom FALSE
+            height 0.05
+            radius 0.5
+            side FALSE
+          }
+        }
+        Pose {
+          translation 0 0 0.011
+        }
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.5 0.5 0.5
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.02
+            radius 0.5
+          }
+        }
+      ]
+    }
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.5 0.5 0.5
+      }
+      geometry Cylinder {
+        height 3
+        radius 0.05
+      }
+    }
+  ]
+  name "solid(33)"
+}
+DEF stop Solid {
+  translation -56.0159 58.8358 0
+  rotation 0 0 1 1.57078
+  children [
+    Pose {
+      translation 1.40139e-07 -0.000103672 1.87
+      rotation 0.5771968951617173 0.577656895078166 0.5771968951617173 2.09393
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/.stop.png"
+              ]
+            }
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            bottom FALSE
+            height 0.05
+            radius 0.5
+            side FALSE
+          }
+        }
+        Pose {
+          translation 0 0 0.011
+        }
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.5 0.5 0.5
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.02
+            radius 0.5
+            subdivision 8
+          }
+        }
+      ]
+    }
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.5 0.5 0.5
+      }
+      geometry Cylinder {
+        height 3
+        radius 0.05
+      }
+    }
+  ]
+  name "solid(8)"
+}
+DEF stop Solid {
+  translation -34.0959 31.7758 0
+  rotation 0 0 1 -1.5708153071795863
+  children [
+    Pose {
+      translation 1.40139e-07 -0.000103672 1.87
+      rotation 0.5771968951617173 0.577656895078166 0.5771968951617173 2.09393
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/.stop.png"
+              ]
+            }
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            bottom FALSE
+            height 0.05
+            radius 0.5
+            side FALSE
+          }
+        }
+        Pose {
+          translation 0 0 0.011
+        }
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.5 0.5 0.5
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.02
+            radius 0.5
+            subdivision 8
+          }
+        }
+      ]
+    }
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.5 0.5 0.5
+      }
+      geometry Cylinder {
+        height 3
+        radius 0.05
+      }
+    }
+  ]
+  name "solid(11)"
+}
+DEF noentry Solid {
+  translation -34.0959 19.7658 0
+  rotation 0 0 1 3.14157
+  children [
+    Pose {
+      translation 1.40139e-07 -0.000103672 1.87
+      rotation 0.5771968951617173 0.577656895078166 0.5771968951617173 2.09393
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/.noentry.png"
+              ]
+            }
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            bottom FALSE
+            height 0.05
+            radius 0.5
+            side FALSE
+          }
+        }
+        Pose {
+          translation 0 0 0.011
+        }
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.5 0.5 0.5
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.02
+            radius 0.5
+            subdivision 8
+          }
+        }
+      ]
+    }
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.5 0.5 0.5
+      }
+      geometry Cylinder {
+        height 3
+        radius 0.05
+      }
+    }
+  ]
+  name "solid(42)"
+}
+DEF noentry Solid {
+  translation -34.0959 15.0258 0
+  rotation 0 0 1 3.14157
+  children [
+    Pose {
+      translation 1.40139e-07 -0.000103672 1.87
+      rotation 0.5771968951617173 0.577656895078166 0.5771968951617173 2.09393
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/.noentry.png"
+              ]
+            }
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            bottom FALSE
+            height 0.05
+            radius 0.5
+            side FALSE
+          }
+        }
+        Pose {
+          translation 0 0 0.011
+        }
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.5 0.5 0.5
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.02
+            radius 0.5
+            subdivision 8
+          }
+        }
+      ]
+    }
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.5 0.5 0.5
+      }
+      geometry Cylinder {
+        height 3
+        radius 0.05
+      }
+    }
+  ]
+  name "solid(38)"
+}
+DEF noentry Solid {
+  translation -34.0959 9.7758 0
+  rotation 0 0 1 3.14157
+  children [
+    Pose {
+      translation 1.40139e-07 -0.000103672 1.87
+      rotation 0.5771968951617173 0.577656895078166 0.5771968951617173 2.09393
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/.noentry.png"
+              ]
+            }
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            bottom FALSE
+            height 0.05
+            radius 0.5
+            side FALSE
+          }
+        }
+        Pose {
+          translation 0 0 0.011
+        }
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.5 0.5 0.5
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.02
+            radius 0.5
+            subdivision 8
+          }
+        }
+      ]
+    }
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.5 0.5 0.5
+      }
+      geometry Cylinder {
+        height 3
+        radius 0.05
+      }
+    }
+  ]
+  name "solid(39)"
+}
+DEF noentry Solid {
+  translation -34.0959 5.1958 0
+  rotation 0 0 1 3.14157
+  children [
+    Pose {
+      translation 1.40139e-07 -0.000103672 1.87
+      rotation 0.5771968951617173 0.577656895078166 0.5771968951617173 2.09393
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/.noentry.png"
+              ]
+            }
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            bottom FALSE
+            height 0.05
+            radius 0.5
+            side FALSE
+          }
+        }
+        Pose {
+          translation 0 0 0.011
+        }
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.5 0.5 0.5
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.02
+            radius 0.5
+            subdivision 8
+          }
+        }
+      ]
+    }
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.5 0.5 0.5
+      }
+      geometry Cylinder {
+        height 3
+        radius 0.05
+      }
+    }
+  ]
+  name "solid(40)"
+}
+DEF noright Solid {
+  translation 57.4155 -34.0562 -0.05
+  rotation 0 0 -1 2.367799671444182e-05
+  children [
+    Pose {
+      translation 1.40139e-07 -0.000103672 1.87
+      rotation 0.5771968951617173 0.577656895078166 0.5771968951617173 2.09393
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/.noleft.png"
+              ]
+            }
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            bottom FALSE
+            height 0.05
+            radius 0.5
+            side FALSE
+          }
+        }
+        Pose {
+          translation 0 0 0.011
+        }
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.5 0.5 0.5
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.02
+            radius 0.5
+            subdivision 8
+          }
+        }
+      ]
+    }
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.5 0.5 0.5
+      }
+      geometry Cylinder {
+        height 3
+        radius 0.05
+      }
+    }
+  ]
+  name "solid(41)"
+}
+DEF noright Solid {
+  translation -33.8145 -7.90448 0
+  rotation 0 0 -1 1.57082
+  children [
+    Pose {
+      translation 1.40139e-07 -0.000103672 1.87
+      rotation 0.5771968951617173 0.577656895078166 0.5771968951617173 2.09393
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/.noright.png"
+              ]
+            }
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            bottom FALSE
+            height 0.05
+            radius 0.5
+            side FALSE
+          }
+        }
+        Pose {
+          translation 0 0 0.011
+        }
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.5 0.5 0.5
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.02
+            radius 0.5
+            subdivision 8
+          }
+        }
+      ]
+    }
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.5 0.5 0.5
+      }
+      geometry Cylinder {
+        height 3
+        radius 0.05
+      }
+    }
+  ]
+  name "solid(56)"
+}
+DEF uturn Solid {
+  translation -40.8828 -115.88 0
+  rotation 0 0 1 2.87979
+  children [
+    Pose {
+      translation 1.40139e-07 -0.000103672 1.87
+      rotation 0.5771968951617173 0.577656895078166 0.5771968951617173 2.09393
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/.uturn sign.png"
+              ]
+            }
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            bottom FALSE
+            height 0.05
+            radius 0.5
+            side FALSE
+          }
+        }
+        Pose {
+          translation 0 0 0.011
+        }
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.5 0.5 0.5
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.02
+            radius 0.5
+          }
+        }
+      ]
+    }
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.5 0.5 0.5
+      }
+      geometry Cylinder {
+        height 3
+        radius 0.05
+      }
+    }
+  ]
+  name "solid(18)"
+}
+DEF uturn Solid {
+  translation -33.7956 -94.0332 0
+  rotation 0 0 1 -5.307179586466759e-06
+  children [
+    Pose {
+      translation 1.40139e-07 -0.000103672 1.87
+      rotation 0.5771968951617173 0.577656895078166 0.5771968951617173 2.09393
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/.uturn sign.png"
+              ]
+            }
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            bottom FALSE
+            height 0.05
+            radius 0.5
+            side FALSE
+          }
+        }
+        Pose {
+          translation 0 0 0.011
+        }
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.5 0.5 0.5
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.02
+            radius 0.5
+          }
+        }
+      ]
+    }
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.5 0.5 0.5
+      }
+      geometry Cylinder {
+        height 3
+        radius 0.05
+      }
+    }
+  ]
+  name "solid(29)"
+}
+DEF noovertake Solid {
+  translation 4.5044 -94.0332 0
+  rotation 0 0 1 -5.307179586466759e-06
+  children [
+    Pose {
+      translation 1.40139e-07 -0.000103672 1.87
+      rotation 0.5771968951617173 0.577656895078166 0.5771968951617173 2.09393
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/.noovertake.png"
+              ]
+            }
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            bottom FALSE
+            height 0.05
+            radius 0.5
+            side FALSE
+          }
+        }
+        Pose {
+          translation 0 0 0.011
+        }
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.5 0.5 0.5
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.02
+            radius 0.5
+          }
+        }
+      ]
+    }
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.5 0.5 0.5
+      }
+      geometry Cylinder {
+        height 3
+        radius 0.05
+      }
+    }
+  ]
+  name "solid(50)"
+}
+DEF uturn Solid {
+  translation 27.9127 50.2883 0
+  rotation 0 0 1 -0.7854053071795866
+  children [
+    Pose {
+      translation 1.40139e-07 -0.000103672 1.87
+      rotation 0.5771968951617173 0.577656895078166 0.5771968951617173 2.09393
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/.uturn sign.png"
+              ]
+            }
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            bottom FALSE
+            height 0.05
+            radius 0.5
+            side FALSE
+          }
+        }
+        Pose {
+          translation 0 0 0.011
+        }
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.5 0.5 0.5
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.02
+            radius 0.5
+          }
+        }
+      ]
+    }
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.5 0.5 0.5
+      }
+      geometry Cylinder {
+        height 3
+        radius 0.05
+      }
+    }
+  ]
+  name "solid(27)"
+}
+DEF uturn Solid {
+  translation 34.0584 -16.7481 0
+  rotation 0 0 -1 -1.5707953071795862
+  children [
+    Pose {
+      translation 1.40139e-07 -0.000103672 1.87
+      rotation 0.5771968951617173 0.577656895078166 0.5771968951617173 2.09393
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/.uturn sign.png"
+              ]
+            }
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            bottom FALSE
+            height 0.05
+            radius 0.5
+            side FALSE
+          }
+        }
+        Pose {
+          translation 0 0 0.011
+        }
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.5 0.5 0.5
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.02
+            radius 0.5
+          }
+        }
+      ]
+    }
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.5 0.5 0.5
+      }
+      geometry Cylinder {
+        height 3
+        radius 0.05
+      }
+    }
+  ]
+  name "solid(32)"
+}
+CurvedRoadSegment {
+  translation -64.5 -64.39 0.02
+  rotation 0 0 1 -3.1415853071795863
+  name "road(2)"
+  id "0"
+  startJunction "25"
+  endJunction "17"
+  width 21.5
+  numberOfLanes 4
+  numberOfForwardLanes 2
+  lines [
+    RoadLine {
+      type "continuous"
+    }
+    RoadLine {
+      color 0.85 0.75 0.3
+      type "double"
+    }
+  ]
+  rightBorder FALSE
+  leftBorder FALSE
+  rightBarrier TRUE
+  leftBarrier TRUE
+  curvatureRadius 40.5
+  locked FALSE
+}
+CurvedRoadSegment {
+  translation -64.5 4.5 0.02
+  rotation 0 0 1 1.5708
+  id "0"
+  startJunction "25"
+  endJunction "17"
+  width 21.5
+  numberOfLanes 4
+  numberOfForwardLanes 2
+  lines [
+    RoadLine {
+    }
+    RoadLine {
+      color 0.85 0.75 0.3
+      type "double"
+    }
+  ]
+  rightBorder FALSE
+  leftBorder FALSE
+  rightBarrier TRUE
+  leftBarrier TRUE
+  curvatureRadius 40.5
+}
+Shape {
+}
+StraightRoadSegment {
+  translation 5.06 -105 0.02
+  rotation 1.2723699999955203e-14 -2.6535899999906573e-06 0.9999999999964793 3.14159
+  name "road(8)"
+  id "3"
+  startJunction "23"
+  endJunction "22"
+  width 21.5
+  numberOfLanes 4
+  numberOfForwardLanes 2
+  lines [
+    RoadLine {
+      type "continuous"
+    }
+    RoadLine {
+      color 0.85 0.75 0.3
+      type "double"
+    }
+  ]
+  rightBorder FALSE
+  leftBorder FALSE
+  rightBarrier TRUE
+  leftBarrier TRUE
+  length 70
+  locked FALSE
+}
+StraightRoadSegment {
+  translation -105.02 4.5 0.02
+  rotation 0 0 1 -1.5707953071795862
+  name "road(3)"
+  id "3"
+  startJunction "23"
+  endJunction "22"
+  width 21.5
+  numberOfLanes 4
+  numberOfForwardLanes 2
+  lines [
+    RoadLine {
+    }
+    RoadLine {
+      color 0.85 0.75 0.3
+      type "double"
+    }
+  ]
+  rightBorder FALSE
+  leftBorder FALSE
+  rightBarrier TRUE
+  leftBarrier TRUE
+  length 69
+  locked FALSE
+}
+CurvedRoadSegment {
+  translation 4.5 -64.5 0.02
+  rotation 0 0 1 -1.5723853071795864
+  name "road(4)"
+  id "4"
+  startJunction "16"
+  endJunction "22"
+  width 21.5
+  numberOfLanes 4
+  numberOfForwardLanes 2
+  lines [
+    RoadLine {
+    }
+    RoadLine {
+      color 0.85 0.75 0.3
+      type "double"
+    }
+  ]
+  rightBorder FALSE
+  leftBorder FALSE
+  rightBarrier TRUE
+  leftBarrier TRUE
+  curvatureRadius 40.5
+}
+RoadIntersection {
+  translation 45 -45 0.02
+  rotation 0 0 1 0.785398
+  id "16"
+  connectedRoadIDs [
+    "11"
+    "4"
+    "10"
+    "5"
+  ]
+  roadsWidth 21.5
+  startRoadsLength [
+    8.75
+  ]
+  startRoadsNumberOfLanes 4
+  startRoadsStartLine [
+    "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/road/protos/textures/road_line_dashed.png"
+    "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/road/protos/textures/road_line_dashed.png"
+    "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/road/protos/textures/road_line_triangle.png"
+    "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/road/protos/textures/road_line_triangle.png"
+  ]
+  startRoadsLine [
+    RoadLine {
+    }
+    RoadLine {
+      color 0.85 0.75 0.3
+      type "double"
+    }
+  ]
+  startRoadBorder FALSE
+}
+CrossRoadsTrafficLight {
+  translation 45.07 -44.93 0
+  controller "traffic_light_supervisor"
+  size 22 22
+}
+StraightRoadSegment {
+  translation 45 4.5 0.02
+  rotation 0 0 1 -1.5708
+  name "road(5)"
+  id "5"
+  startJunction "28"
+  endJunction "16"
+  width 21.5
+  numberOfLanes 4
+  numberOfForwardLanes 2
+  lines [
+    RoadLine {
+    }
+    RoadLine {
+      color 0.85 0.75 0.3
+      type "double"
+    }
+  ]
+  rightBorder FALSE
+  leftBorder FALSE
+  rightBarrier TRUE
+  leftBarrier TRUE
+  length 30
+}
+CurvedRoadSegment {
+  translation 4.5 4.5 0.02
+  name "road(6)"
+  id "6"
+  startJunction "29"
+  endJunction "28"
+  width 21.5
+  numberOfLanes 4
+  numberOfForwardLanes 2
+  lines [
+    RoadLine {
+    }
+    RoadLine {
+      color 0.85 0.75 0.3
+      type "double"
+    }
+  ]
+  rightBorder FALSE
+  leftBorder FALSE
+  rightBarrier TRUE
+  leftBarrier TRUE
+  curvatureRadius 40.5
+}
+StraightRoadSegment {
+  translation -25.5 45 0.02
+  name "road(7)"
+  id "7"
+  startJunction "17"
+  endJunction "29"
+  width 21.5
+  numberOfLanes 4
+  numberOfForwardLanes 2
+  lines [
+    RoadLine {
+    }
+    RoadLine {
+      color 0.85 0.75 0.3
+      type "double"
+    }
+  ]
+  rightBorder FALSE
+  leftBorder FALSE
+  rightBarrier TRUE
+  leftBarrier TRUE
+  length 30
+}
+RoadIntersection {
+  translation -45 45 0.02
+  rotation 0 0 1 0.785398
+  name "road intersection(1)"
+  id "17"
+  connectedRoadIDs [
+    "7"
+    "8"
+    "0"
+    "15"
+  ]
+  roadsWidth 21.5
+  startRoadsLength [
+    8.75
+  ]
+  startRoadsNumberOfLanes 4
+  startRoadsStartLine [
+    "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/road/protos/textures/road_line_dashed.png"
+    "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/road/protos/textures/road_line_dashed.png"
+    "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/road/protos/textures/road_line_triangle.png"
+    "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/road/protos/textures/road_line_triangle.png"
+  ]
+  startRoadsLine [
+    RoadLine {
+    }
+    RoadLine {
+      color 0.85 0.75 0.3
+      type "double"
+    }
+  ]
+  startRoadBorder FALSE
+}
+StraightRoadSegment {
+  translation -34.31 11.9 0.02
+  rotation 2.9511313359240264e-08 0.018896108553928155 0.9998214526011718 1.01503e-06
+  name "ROAD_START_2"
+  id "8"
+  startJunction "17"
+  endJunction "26"
+  width 21
+  lines [
+    RoadLine {
+      color 0.85 0.75 0.3
+      type "double"
+    }
+  ]
+  rightBorder FALSE
+  leftBorder FALSE
+  rightBarrier TRUE
+  leftBarrier TRUE
+  length 25
+  appearance RoughPine {
+  }
+  locked FALSE
+}
+CrashBarrier {
+  translation -33.08 -0.13 -0.000122017
+  rotation -2.3463999999870816e-06 -2.3463999999870816e-06 0.9999999999944944 -1.5707953071795862
+  name "crash barrier(1)"
+}
+StraightRoadSegment {
+  translation -45 25.5 0.02
+  rotation 9.59005e-09 -9.59008e-09 1 -1.5707953071795862
+  name "ROAD_START_2(1)"
+  id "8"
+  startJunction "17"
+  endJunction "26"
+  width 21.5
+  numberOfLanes 4
+  numberOfForwardLanes 2
+  lines [
+    RoadLine {
+    }
+    RoadLine {
+      color 0.85 0.75 0.3
+      type "double"
+    }
+  ]
+  rightBorder FALSE
+  leftBorder FALSE
+  rightBarrier TRUE
+  length 30
+  locked FALSE
+}
+CurvedRoadSegment {
+  translation -4.5 -4.5 0.02
+  rotation 0 0 1 3.14156
+  name "road(9)"
+  id "9"
+  startJunction "27"
+  endJunction "26"
+  width 21.5
+  numberOfLanes 4
+  numberOfForwardLanes 2
+  lines [
+    RoadLine {
+    }
+    RoadLine {
+      color 0.85 0.75 0.3
+      type "double"
+    }
+  ]
+  rightBorder FALSE
+  leftBorder FALSE
+  rightBarrier TRUE
+  leftBarrier TRUE
+  curvatureRadius 40.5
+}
+StraightRoadSegment {
+  translation -4.5 -45 0.02
+  name "road(10)"
+  id "10"
+  startJunction "27"
+  endJunction "16"
+  width 21.5
+  numberOfLanes 4
+  numberOfForwardLanes 2
+  lines [
+    RoadLine {
+    }
+    RoadLine {
+      color 0.85 0.75 0.3
+      type "double"
+    }
+  ]
+  rightBorder FALSE
+  leftBorder FALSE
+  rightBarrier TRUE
+  leftBarrier TRUE
+  length 30
+}
+CurvedRoadSegment {
+  translation 64.5 -4.5 0.02
+  rotation 0 0 1 -1.5708
+  name "road(11)"
+  id "11"
+  startJunction "21"
+  endJunction "16"
+  width 21.5
+  numberOfLanes 4
+  numberOfForwardLanes 2
+  lines [
+    RoadLine {
+    }
+    RoadLine {
+      color 0.85 0.75 0.3
+      type "double"
+    }
+  ]
+  rightBorder FALSE
+  leftBorder FALSE
+  rightBarrier TRUE
+  leftBarrier TRUE
+  curvatureRadius 40.5
+}
+StraightRoadSegment {
+  translation 105 65.37 0.02
+  rotation 0 0 1 -1.5708053071795867
+  name "road(12)"
+  id "12"
+  startJunction "21"
+  endJunction "20"
+  width 21.5
+  numberOfLanes 4
+  numberOfForwardLanes 2
+  lines [
+    RoadLine {
+      type "continuous"
+    }
+    RoadLine {
+      color 0.85 0.75 0.3
+      type "double"
+    }
+  ]
+  rightBorder FALSE
+  leftBorder FALSE
+  rightBarrier TRUE
+  leftBarrier TRUE
+  length 70
+  locked FALSE
+}
+CurvedRoadSegment {
+  translation 64.5 64.5 0.02
+  name "road(13)"
+  id "13"
+  startJunction "19"
+  endJunction "20"
+  width 21.5
+  numberOfLanes 4
+  numberOfForwardLanes 2
+  lines [
+    RoadLine {
+      type "continuous"
+    }
+    RoadLine {
+      color 0.85 0.75 0.3
+      type "double"
+    }
+  ]
+  rightBorder FALSE
+  leftBorder FALSE
+  rightBarrier TRUE
+  leftBarrier TRUE
+  curvatureRadius 40.5
+}
+StraightRoadSegment {
+  translation 64.5 105 0.02
+  rotation 0 0 1 3.14156
+  name "road(14)"
+  id "14"
+  startJunction "19"
+  endJunction "18"
+  width 21.5
+  numberOfLanes 4
+  numberOfForwardLanes 2
+  lines [
+    RoadLine {
+    }
+    RoadLine {
+      color 0.85 0.75 0.3
+      type "double"
+    }
+  ]
+  rightBorder FALSE
+  leftBorder FALSE
+  rightBarrier TRUE
+  leftBarrier TRUE
+  length 69
+}
+CurvedRoadSegment {
+  translation -4.5 64.5 0.02
+  rotation 0 0 1 1.5708
+  name "road(15)"
+  id "15"
+  startJunction "17"
+  endJunction "18"
+  width 21.5
+  numberOfLanes 4
+  numberOfForwardLanes 2
+  lines [
+    RoadLine {
+    }
+    RoadLine {
+      color 0.85 0.75 0.3
+      type "double"
+    }
+  ]
+  rightBorder FALSE
+  leftBorder FALSE
+  rightBarrier TRUE
+  leftBarrier TRUE
+  curvatureRadius 40.5
+}
+DEF WEBOTS_VEHICLE0 BmwX5 {
+  translation 16.0279 107.424 0.4
+  rotation 0 0 1 -3.116195307179586
+  name "BMW_X5"
+  controller "self_driving_car"
+  sensorsSlotFront [
+    SickLms291 {
+      translation 0.06 0 0
+    }
+    Display {
+      name "radar_display_front"
+    }
+  ]
+  sensorsSlotRear [
+    Display {
+      name "radar_display_back"
+    }
+    SickLms291 {
+      translation 0.05 -1.27631e-05 0.11
+      rotation 0 0 1 -5.307179586466759e-06
+      name "lidar_back"
+    }
+  ]
+  sensorsSlotTop [
+    InertialUnit {
+      name "inertial_unit"
+    }
+    Display {
+      name "Yolodisplay"
+      width 1920
+      height 1080
+    }
+    Camera {
+      translation 0.982476 -1.54057 -0.49
+      rotation -5.82883e-08 -4.47264e-08 -1 0.261798
+      name "camera_right"
+      fieldOfView 1.2
+      width 1080
+      height 590
+    }
+    Camera {
+      translation 0.72 0 -0.05
+      children [
+        Pose {
+          translation -0.05 0 0
+          rotation 0 -1 0 1.5708
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.8 0.8 0.8
+                roughness 1
+                metalness 0
+              }
+              geometry Cylinder {
+                height 0.1
+                radius 0.04
+              }
+            }
+          ]
+        }
+      ]
+      fieldOfView 1
+      width 128
+    }
+    Camera {
+      translation 1.76548 -0.00911026 -0.574681
+      rotation 0.05074231169635841 0.9979512300327847 0.03896870898248369 -0.19519530717958666
+      children [
+        Pose {
+          translation -0.05 0 0
+          rotation 0 -1 0 1.5708
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.8 0.8 0.8
+                roughness 1
+                metalness 0
+              }
+              geometry Cylinder {
+                height 0.1
+                radius 0.04
+              }
+            }
+          ]
+        }
+      ]
+      name "camera_light"
+      fieldOfView 1.25
+      width 1080
+      height 590
+    }
+  ]
+  sensorsSlotCenter [
+    GPS {
+    }
+    Gyro {
+    }
+    Display {
+      width 200
+      height 150
+    }
+  ]
+}
+DEF STONES Solid {
+  translation 5.03891 -136.158 -4.23581
+  children [
+    DEF STONES_GROUP Group {
+      children [
+        Pose {
+          translation 0 2 -0.6
+          children [
+            Shape {
+              appearance DEF OBJECTS_APPEARANCE PBRAppearance {
+                baseColor 0.5 0.5 0.5
+                roughness 1
+                metalness 0
+              }
+              geometry Sphere {
+                radius 5
+                subdivision 2
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.5 -3.5 -0.3
+          children [
+            Shape {
+              appearance USE OBJECTS_APPEARANCE
+              geometry Sphere {
+                radius 5
+                subdivision 2
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 4 2 -0.15
+          children [
+            Shape {
+              appearance USE OBJECTS_APPEARANCE
+              geometry Sphere {
+                radius 5
+                subdivision 2
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 6 -1 0
+          children [
+            Shape {
+              appearance USE OBJECTS_APPEARANCE
+              geometry Sphere {
+                radius 5
+                subdivision 2
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 9 0 0.15
+          children [
+            Shape {
+              appearance USE OBJECTS_APPEARANCE
+              geometry Sphere {
+                radius 5
+                subdivision 2
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 5.5 -5 0.2
+          children [
+            Shape {
+              appearance USE OBJECTS_APPEARANCE
+              geometry Sphere {
+                radius 5
+                subdivision 2
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 0 0.05
+          children [
+            Shape {
+              appearance USE OBJECTS_APPEARANCE
+              geometry Sphere {
+                radius 5
+                subdivision 2
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 10 5 0
+          children [
+            Shape {
+              appearance USE OBJECTS_APPEARANCE
+              geometry Sphere {
+                radius 5
+                subdivision 2
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 1 6 0.3
+          children [
+            Shape {
+              appearance USE OBJECTS_APPEARANCE
+              geometry Sphere {
+                radius 5
+                subdivision 2
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 13 -4 0
+          children [
+            Shape {
+              appearance USE OBJECTS_APPEARANCE
+              geometry Sphere {
+                radius 5
+                subdivision 2
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 13.5 1.5 0.4
+          children [
+            Shape {
+              appearance USE OBJECTS_APPEARANCE
+              geometry Sphere {
+                radius 5
+                subdivision 2
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+  name "solid(1)"
+  boundingObject USE STONES_GROUP
+}
+BuildingUnderConstruction {
+  translation 112.102 110.896 0
+}
+CommercialBuilding {
+  translation 70.9574 31.6315 0
+}
+UBuilding {
+  translation -87.1466 81.9927 0
+}
+Hotel {
+  translation -9.97953 71.6228 0
+}
+TheThreeTowers {
+  translation 68.118 -90.636 0
+}
+CyberboticsTower {
+  translation 27.5187 68.7504 0
+}
+BigGlassTower {
+  translation 68.6779 -9.29537 0
+  rotation 0 0 1 1.5708
+}
+Auditorium {
+  translation -63.9296 -61.9719 0
+  rotation 0 0 1 -0.9163
+}
+Museum {
+  translation -0.191182 -68.6571 0
+  rotation 0 0 1 1.5708
+}
+ResidentialBuilding {
+  translation -69.274 -11.0133 0
+}
+FastFoodRestaurant {
+  translation 51.749488 50.065561 0.004
+  rotation 0 0 -1 1.8325926
+  height 4.3
+  length 11
+  width 11
+  brand "subway"
+  numberOfSides 2
+}
+Oak {
+  translation 81.7751 -19.8126 0
+}
+Pine {
+  translation 50.4097 -99.1307 0
+  name "tree(1)"
+}
+Cypress {
+  translation 56.567 -81.7163 0
+  name "tree(2)"
+}
+Sassafras {
+  translation -36.8744 -75.9885 0
+  name "tree(3)"
+}
+BigSassafras {
+  translation -35.4355 -54.5924 0
+  name "tree(4)"
+}
+Oak {
+  translation 61.566 5.24018 0
+  name "tree(5)"
+}
+Pine {
+  translation -26.6541 -68.7408 0
+  name "tree(6)"
+}
+Cypress {
+  translation 26.6454 -62.6042 0
+  name "tree(7)"
+}
+Sassafras {
+  translation 68.1255 79.3778 0
+  name "tree(8)"
+}
+BigSassafras {
+  translation 121.7561 79.9763 0
+  name "tree(9)"
+}
+Oak {
+  translation 45.3761 87.5263 0
+  name "tree(10)"
+}
+Pine {
+  translation 4.80322 63.11 0
+  name "tree(11)"
+}
+Cypress {
+  translation -85.4708 4.92425 0
+  name "tree(12)"
+}
+Sassafras {
+  translation -85.8355 -9.61883 0
+  name "tree(13)"
+}
+BigSassafras {
+  translation -84.6727 -24.9703 0
+  name "tree(14)"
+}
+Oak {
+  translation -76.3128 81.8021 0
+  name "tree(15)"
+}
+Pine {
+  translation 81.4509 120.797 0
+  name "tree(16)"
+}
+Cypress {
+  translation -106.804 42.6205 0
+  name "tree(17)"
+}
+Sassafras {
+  translation -32.2671 115.416 0
+  name "tree(18)"
+}
+BigSassafras {
+  translation 121.921 33.1395 0
+  name "tree(19)"
+}
+Crossroad {
+  translation -4.5001488 105 0
+  id "18"
+  shape []
+  connectedRoadIDs [
+    "15"
+    "14"
+  ]
+}
+Crossroad {
+  translation 64.499851 105 0
+  name "crossroad(1)"
+  id "19"
+  shape []
+  connectedRoadIDs [
+    "13"
+    "14"
+  ]
+}
+Crossroad {
+  translation 104.99978 64.500074 0
+  name "crossroad(2)"
+  id "20"
+  shape []
+  connectedRoadIDs [
+    "12"
+    "13"
+  ]
+}
+Crossroad {
+  translation 105 -4.4999256 0
+  name "crossroad(3)"
+  id "21"
+  shape []
+  connectedRoadIDs [
+    "11"
+    "12"
+  ]
+}
+Crossroad {
+  translation 4.5 -104.99975 0
+  name "crossroad(4)"
+  id "22"
+  shape []
+  connectedRoadIDs [
+    "3"
+    "4"
+  ]
+}
+Crossroad {
+  translation -64.5 -105 0
+  name "crossroad(5)"
+  id "23"
+  shape []
+  connectedRoadIDs [
+    "2"
+    "3"
+  ]
+}
+Crossroad {
+  translation -104.99987 -64.499926 0
+  name "crossroad(6)"
+  id "24"
+  shape []
+  connectedRoadIDs [
+    "1"
+    "2"
+  ]
+}
+Crossroad {
+  translation -105 4.4999794 0
+  name "crossroad(7)"
+  id "25"
+  shape []
+  connectedRoadIDs [
+    "0"
+    "1"
+  ]
+}
+Crossroad {
+  translation -44.999865 -4.4999256 0
+  name "crossroad(8)"
+  id "26"
+  shape []
+  connectedRoadIDs [
+    "8"
+    "9"
+  ]
+}
+Crossroad {
+  translation -4.5 -45 0
+  name "crossroad(9)"
+  id "27"
+  shape []
+  connectedRoadIDs [
+    "9"
+    "10"
+  ]
+}
+Crossroad {
+  translation 45 4.5000744 0
+  name "crossroad(10)"
+  id "28"
+  shape []
+  connectedRoadIDs [
+    "6"
+    "5"
+  ]
+}
+Crossroad {
+  translation 4.4998512 45.00011 0
+  name "crossroad(11)"
+  id "29"
+  shape []
+  connectedRoadIDs [
+    "7"
+    "6"
+  ]
+}
+SumoInterface {
+  maxVehicles 15
+}
