@@ -41,7 +41,7 @@ The project files are organized and attributed by origin as follows:
     * `road_navigation.py` — *[100% custom development]* SUMO XML lane geometry, projection, and lookahead helpers.
     * `eval_logger.py` — *[100% custom development]* Automated measurement and CSV logging module.
     * `eval_results/` — *[Custom quantitative measurement data]*
-      * `eval_summary.csv` — Summary of the 14 completed simulation runs (8 runs at 3.0 m + 6 runs at 8.0 m LiDAR threshold).
+      * `eval_summary.csv` — Summary of the 20 completed simulation runs (10 runs at 3.0 m + 10 runs at 8.0 m LiDAR threshold, seeds `1`–`10`).
       * `eval_events.csv` — Detailed event log of the runs.
       * `summarize_results.py` — Script computing summary statistics.
     * `speedometer.png` — *[Adopted stock asset – Webots]*
@@ -126,7 +126,7 @@ To re-enable automated data collection for the measurements in Table 6.3 of the 
 
 When measurement mode is enabled, the controller automatically brakes the vehicle at `TEST_MAX_SIM_S = 120.0` simulation seconds (`0:02:00:000`), appends the summary row to `eval_summary.csv`, and exits the loop.
 
-**Measurement runs:** The `3.0 m` series used seeds `1, 2, 3, 4, 4, 6, 7, 10`, and the `8.0 m` series used seeds `1, 2, 3, 4, 5, 5` (seeds `4` and `5` were run twice). Results may vary even with the same seed because Webots physics and SUMO synchronization are not strictly deterministic (see Section 6.2 of the thesis).
+**Measurement runs:** Both the `3.0 m` series (`N = 10`) and the `8.0 m` series (`N = 10`) were executed with fixed seeds `1, 2, 3, 4, 5, 6, 7, 8, 9, 10` (20 completed runs in total). Results may vary if re-run because Webots physics and SUMO synchronization are not strictly deterministic (see Section 6.2 of the thesis).
 
 Additional key parameters in `self_driving_car.py`:
 
