@@ -1,0 +1,117 @@
+﻿run_id,scenario,seed,lidar_stop_m,sim_time_s,event_type,detail,value_m,ego_x,ego_y,speed_kmh
+lidar_3m_s1_L3m_20261205_131620,lidar_3m,1,3,14.6,STOP_LINE_STOP,approach=N,0.756,-46.72,60.11,0.27
+lidar_3m_s1_L3m_20261205_131620,lidar_3m,1,3,50.81,LEFT_TURN_OK,sikeres balra kanyar,,48.74,-34.49,9
+lidar_3m_s1_L3m_20261205_131620,lidar_3m,1,3,101.08,RED_LIGHT_STOP,status=RED,0.888,46.7,-60.19,0.45
+lidar_3m_s2_L3m_20261205_132514,lidar_3m,2,3,14.6,STOP_LINE_STOP,approach=N,0.756,-46.72,60.11,0.27
+lidar_3m_s2_L3m_20261205_132514,lidar_3m,2,3,71.6,LIDAR_STOP_FALSE,nincs SUMO auto a folyosoban (korlat/tabla gyanu),2.995,-46.62,61.15,11.69
+lidar_3m_s2_L3m_20261205_132514,lidar_3m,2,3,72.57,STOP_LINE_STOP,approach=N,0.745,-46.63,60.09,0.35
+lidar_3m_s2_L3m_20261205_132514,lidar_3m,2,3,106.86,LEFT_TURN_OK,sikeres balra kanyar,,48.75,-34.44,9
+lidar_3m_s3_L3m_20261205_133537,lidar_3m,3,3,7.5,LANE_CHANGE_DONE,dir=RIGHT,,-31.86,102.81,17.71
+lidar_3m_s3_L3m_20261205_133537,lidar_3m,3,3,16.26,STOP_LINE_STOP,approach=N,0.794,-53.3,60.14,0.32
+lidar_3m_s3_L3m_20261205_133537,lidar_3m,3,3,82.61,LEFT_TURN_OK,sikeres balra kanyar,,-48.83,28.79,9
+lidar_3m_s3_L3m_20261205_133537,lidar_3m,3,3,95.95,LANE_CHANGE_DONE,dir=RIGHT,,-7.22,-51.48,19.96
+lidar_3m_s3_L3m_20261205_133537,lidar_3m,3,3,104.45,LIDAR_STOP_FALSE,nincs SUMO auto a folyosoban (korlat/tabla gyanu),2.364,30.25,-53.21,8
+lidar_3m_s3_L3m_20261205_133537,lidar_3m,3,3,112.76,RIGHT_TURN_OK,sikeres jobbra kanyar,,38.25,-63.39,8
+lidar_3m_s4_L3m_20261205_134329,lidar_3m,4,3,14.6,STOP_LINE_STOP,approach=N,0.756,-46.72,60.11,0.28
+lidar_3m_s4_L3m_20261205_134329,lidar_3m,4,3,32.4,LANE_CHANGE_DONE,dir=RIGHT,,-6.75,-51.54,19.96
+lidar_3m_s4_L3m_20261205_134329,lidar_3m,4,3,48.61,RIGHT_TURN_OK,sikeres jobbra kanyar,,38.23,-63.5,8
+lidar_3m_s4_L3m_20261205_134329,lidar_3m,4,3,69.5,LANE_CHANGE_DONE,dir=LEFT,,-82.02,36.69,23.93
+lidar_3m_s4_L3m_20261205_134329,lidar_3m,4,3,83.21,LEFT_TURN_OK,sikeres balra kanyar,,-41.46,57.75,9
+lidar_3m_s4_L3m_20261205_134329,lidar_3m,4,3,117.06,LEFT_TURN_OK,sikeres balra kanyar,,41.5,-57.39,9
+lidar_3m_s5_L3m_20261205_135011,lidar_3m,5,3,7.5,LANE_CHANGE_DONE,dir=RIGHT,,-31.85,102.82,17.71
+lidar_3m_s5_L3m_20261205_135011,lidar_3m,5,3,15.95,STOP_LINE_STOP,approach=N,0.772,-53.36,60.12,0.37
+lidar_3m_s5_L3m_20261205_135011,lidar_3m,5,3,52.45,LANE_CHANGE_CANCELLED,"dir=LEFT, keson indulo savvaltas",,46.72,-61.55,19.96
+lidar_3m_s5_L3m_20261205_135011,lidar_3m,5,3,63.61,LEFT_TURN_OK,sikeres balra kanyar,,34.46,-41.22,9
+lidar_3m_s5_L3m_20261205_135011,lidar_3m,5,3,74.8,LANE_CHANGE_ABORT,dir=RIGHT,,-39.88,-15.73,23.94
+lidar_3m_s5_L3m_20261205_135011,lidar_3m,5,3,82.95,STOP_LINE_STOP,approach=S,0.745,-40.46,29.9,0.4
+lidar_3m_s5_L3m_20261205_135011,lidar_3m,5,3,88.01,LANE_CHANGE_ABORT,dir=RIGHT,,-40.15,65.64,38.7
+lidar_3m_s5_L3m_20261205_135011,lidar_3m,5,3,90.45,LIDAR_STOP_REAL,"valos SUMO auto=3 (fwd=5.5m, lat=2.7m)",2.777,-42.7,84.07,20.53
+lidar_3m_s6_L3m_20261205_135458,lidar_3m,6,3,14.26,STOP_LINE_STOP,approach=N,0.789,-46.69,60.14,0.33
+lidar_3m_s6_L3m_20261205_135458,lidar_3m,6,3,16.35,LIDAR_STOP_FALSE,nincs SUMO auto a folyosoban (korlat/tabla gyanu),2.888,-47.1,50.61,24.18
+lidar_3m_s6_L3m_20261205_135458,lidar_3m,6,3,50.96,LEFT_TURN_OK,sikeres balra kanyar,,48.83,-34.25,9
+lidar_3m_s6_L3m_20261205_135458,lidar_3m,6,3,77.61,LEFT_TURN_OK,sikeres balra kanyar,,-48.85,30.26,9
+lidar_3m_s6_L3m_20261205_135458,lidar_3m,6,3,95.35,LIDAR_STOP_FALSE,nincs SUMO auto a folyosoban (korlat/tabla gyanu),2.993,20.59,-47.03,4
+lidar_3m_s7_L3m_20261205_140033,lidar_3m,7,3,14.46,STOP_LINE_STOP,approach=N,0.789,-46.69,60.14,0.33
+lidar_3m_s7_L3m_20261205_140033,lidar_3m,7,3,50.91,LEFT_TURN_OK,sikeres balra kanyar,,48.79,-34.36,9
+lidar_3m_s7_L3m_20261205_140033,lidar_3m,7,3,64.6,LANE_CHANGE_DONE,dir=RIGHT,,6.3,51.59,23.93
+lidar_3m_s8_L3m_20261205_140535,lidar_3m,8,3,14.26,STOP_LINE_STOP,approach=N,0.789,-46.69,60.14,0.33
+lidar_3m_s8_L3m_20261205_140535,lidar_3m,8,3,25.91,LEFT_TURN_OK,sikeres balra kanyar,,-34.49,41.23,9
+lidar_3m_s8_L3m_20261205_140535,lidar_3m,8,3,41.95,LIDAR_STOP_FALSE,nincs SUMO auto a folyosoban (korlat/tabla gyanu),2.923,42.94,-20.7,7
+lidar_3m_s8_L3m_20261205_140535,lidar_3m,8,3,99.5,LANE_CHANGE_CANCELLED,"dir=RIGHT, keson indulo savvaltas",,43.01,-28.14,13.02
+lidar_3m_s8_L3m_20261205_140535,lidar_3m,8,3,100.21,RED_LIGHT_STOP,status=RED,0.851,43.04,-29.65,0.53
+lidar_3m_s9_L3m_20261205_141042,lidar_3m,9,3,14.26,STOP_LINE_STOP,approach=N,0.789,-46.69,60.14,0.33
+lidar_3m_s9_L3m_20261205_141042,lidar_3m,9,3,25.91,LEFT_TURN_OK,sikeres balra kanyar,,-34.49,41.23,9
+lidar_3m_s9_L3m_20261205_141042,lidar_3m,9,3,42.3,LIDAR_STOP_FALSE,nincs SUMO auto a folyosoban (korlat/tabla gyanu),2.972,42.95,-20.07,6.42
+lidar_3m_s9_L3m_20261205_141042,lidar_3m,9,3,48.55,LANE_CHANGE_CANCELLED,"dir=LEFT, keson indulo savvaltas",,43.01,-28.05,17.42
+lidar_3m_s9_L3m_20261205_141042,lidar_3m,9,3,59.41,LEFT_TURN_OK,sikeres balra kanyar,,54.98,-48.6,9
+lidar_3m_s9_L3m_20261205_141042,lidar_3m,9,3,90.46,STOP_LINE_STOP,approach=N,0.791,-46.69,60.14,0.35
+lidar_3m_s10_L3m_20261205_141644,lidar_3m,10,3,14.26,STOP_LINE_STOP,approach=N,0.789,-46.69,60.14,0.33
+lidar_3m_s10_L3m_20261205_141644,lidar_3m,10,3,25.91,LEFT_TURN_OK,sikeres balra kanyar,,-34.49,41.23,9
+lidar_3m_s10_L3m_20261205_141644,lidar_3m,10,3,42.3,LIDAR_STOP_FALSE,nincs SUMO auto a folyosoban (korlat/tabla gyanu),2.96,42.95,-20.02,6.28
+lidar_3m_s10_L3m_20261205_141644,lidar_3m,10,3,48.55,LANE_CHANGE_CANCELLED,"dir=LEFT, keson indulo savvaltas",,43.01,-28.04,17.54
+lidar_3m_s10_L3m_20261205_141644,lidar_3m,10,3,59.51,LEFT_TURN_OK,sikeres balra kanyar,,55.07,-48.7,9
+lidar_3m_s10_L3m_20261205_141644,lidar_3m,10,3,84.15,LANE_CHANGE_DONE,dir=RIGHT,,-31.74,102.89,17.71
+lidar_3m_s10_L3m_20261205_141644,lidar_3m,10,3,92.94,STOP_LINE_STOP,approach=N,0.756,-53.29,60.11,0.29
+lidar_8m_s1_L8m_20261205_142305,lidar_8m,1,8,14.26,STOP_LINE_STOP,approach=N,0.789,-46.69,60.14,0.33
+lidar_8m_s1_L8m_20261205_142305,lidar_8m,1,8,16.05,LIDAR_STOP_FALSE,nincs SUMO auto a folyosoban (korlat/tabla gyanu),5.881,-47.03,52.8,27.85
+lidar_8m_s1_L8m_20261205_142305,lidar_8m,1,8,50.91,LEFT_TURN_OK,sikeres balra kanyar,,48.82,-34.36,9
+lidar_8m_s1_L8m_20261205_142305,lidar_8m,1,8,102.01,RED_LIGHT_STOP,status=RED,0.854,46.7,-60.15,0.64
+lidar_8m_s2_L8m_20261205_142837,lidar_8m,2,8,14.26,STOP_LINE_STOP,approach=N,0.789,-46.69,60.14,0.33
+lidar_8m_s2_L8m_20261205_142837,lidar_8m,2,8,16.1,LIDAR_STOP_FALSE,nincs SUMO auto a folyosoban (korlat/tabla gyanu),5.492,-47.04,52.4,28.56
+lidar_8m_s2_L8m_20261205_142837,lidar_8m,2,8,71.5,LIDAR_STOP_REAL,"valos SUMO auto=32 (fwd=9.6m, lat=-1.5m)",5.036,-46.55,62.9,17.24
+lidar_8m_s2_L8m_20261205_142837,lidar_8m,2,8,73.05,STOP_LINE_STOP,approach=N,0.466,-46.78,59.82,0.28
+lidar_8m_s2_L8m_20261205_142837,lidar_8m,2,8,104.05,LIDAR_STOP_FALSE,nincs SUMO auto a folyosoban (korlat/tabla gyanu),3.488,48.43,-41.22,9
+lidar_8m_s2_L8m_20261205_142837,lidar_8m,2,8,107.21,LEFT_TURN_OK,sikeres balra kanyar,,48.77,-34.4,9
+lidar_8m_s3_L8m_20261205_143712,lidar_8m,3,8,7.05,LIDAR_STOP_FALSE,nincs SUMO auto a folyosoban (korlat/tabla gyanu),5.799,-29.4,103.55,23.94
+lidar_8m_s3_L8m_20261205_143712,lidar_8m,3,8,7.65,LANE_CHANGE_DONE,dir=RIGHT,,-31.62,102.9,5.03
+lidar_8m_s3_L8m_20261205_143712,lidar_8m,3,8,16.61,STOP_LINE_STOP,approach=N,0.776,-53.33,60.13,0.34
+lidar_8m_s3_L8m_20261205_143712,lidar_8m,3,8,76.45,LIDAR_STOP_FALSE,nincs SUMO auto a folyosoban (korlat/tabla gyanu),3.915,-48.92,42.26,8.99
+lidar_8m_s3_L8m_20261205_143712,lidar_8m,3,8,78.82,LIDAR_STOP_FALSE,nincs SUMO auto a folyosoban (korlat/tabla gyanu),7.361,-49.44,40.38,9
+lidar_8m_s3_L8m_20261205_143712,lidar_8m,3,8,83.26,LEFT_TURN_OK,sikeres balra kanyar,,-48.84,29.68,9
+lidar_8m_s3_L8m_20261205_143712,lidar_8m,3,8,96.8,LANE_CHANGE_DONE,dir=RIGHT,,-6.57,-51.51,19.96
+lidar_8m_s3_L8m_20261205_143712,lidar_8m,3,8,104.45,LIDAR_STOP_FALSE,nincs SUMO auto a folyosoban (korlat/tabla gyanu),4.041,28.69,-53.2,8
+lidar_8m_s3_L8m_20261205_143712,lidar_8m,3,8,110.82,RIGHT_TURN_OK,sikeres jobbra kanyar,,38.53,-58.18,7.99
+lidar_8m_s4_L8m_20261205_144529,lidar_8m,4,8,14.26,STOP_LINE_STOP,approach=N,0.789,-46.69,60.14,0.33
+lidar_8m_s4_L8m_20261205_144529,lidar_8m,4,8,16.1,LIDAR_STOP_FALSE,nincs SUMO auto a folyosoban (korlat/tabla gyanu),5.492,-47.04,52.4,28.56
+lidar_8m_s4_L8m_20261205_144529,lidar_8m,4,8,32.6,LANE_CHANGE_DONE,dir=RIGHT,,-7.23,-51.48,19.96
+lidar_8m_s4_L8m_20261205_144529,lidar_8m,4,8,46.42,RIGHT_TURN_OK,sikeres jobbra kanyar,,38.52,-58.2,7.99
+lidar_8m_s4_L8m_20261205_144529,lidar_8m,4,8,69.45,LIDAR_STOP_FALSE,nincs SUMO auto a folyosoban (korlat/tabla gyanu),7.878,-101.23,-79.24,21.5
+lidar_8m_s4_L8m_20261205_144529,lidar_8m,4,8,95.16,LEFT_TURN_OK,sikeres balra kanyar,,-41.29,62.22,9
+lidar_8m_s5_L8m_20261205_145128,lidar_8m,5,8,7.05,LIDAR_STOP_FALSE,nincs SUMO auto a folyosoban (korlat/tabla gyanu),5.8,-29.4,103.55,23.93
+lidar_8m_s5_L8m_20261205_145128,lidar_8m,5,8,7.65,LANE_CHANGE_DONE,dir=RIGHT,,-31.63,102.9,5.06
+lidar_8m_s5_L8m_20261205_145128,lidar_8m,5,8,16.6,STOP_LINE_STOP,approach=N,0.778,-53.31,60.13,0.42
+lidar_8m_s5_L8m_20261205_145128,lidar_8m,5,8,63.56,LEFT_TURN_OK,sikeres balra kanyar,,34.28,-41.16,9
+lidar_8m_s5_L8m_20261205_145128,lidar_8m,5,8,78.7,LIDAR_STOP_FALSE,nincs SUMO auto a folyosoban (korlat/tabla gyanu),2.354,-37.53,9.53,23.94
+lidar_8m_s5_L8m_20261205_145128,lidar_8m,5,8,81.47,LIDAR_STOP_FALSE,nincs SUMO auto a folyosoban (korlat/tabla gyanu),7.824,-20.92,13.71,23.94
+lidar_8m_s6_L8m_20261205_145736,lidar_8m,6,8,0.01,LIDAR_STOP_FALSE,nincs SUMO auto a folyosoban (korlat/tabla gyanu),4.396,nan,nan,0
+lidar_8m_s6_L8m_20261205_145736,lidar_8m,6,8,14.54,STOP_LINE_STOP,approach=N,0.749,-46.71,60.1,0.35
+lidar_8m_s6_L8m_20261205_145736,lidar_8m,6,8,16.15,LIDAR_STOP_FALSE,nincs SUMO auto a folyosoban (korlat/tabla gyanu),7.443,-47.03,54.27,24.81
+lidar_8m_s6_L8m_20261205_145736,lidar_8m,6,8,30.8,LIDAR_STOP_FALSE,nincs SUMO auto a folyosoban (korlat/tabla gyanu),7.462,-14.25,-45.08,19.96
+lidar_8m_s6_L8m_20261205_145736,lidar_8m,6,8,50.86,LEFT_TURN_OK,sikeres balra kanyar,,48.78,-34.4,9
+lidar_8m_s6_L8m_20261205_145736,lidar_8m,6,8,77.06,LEFT_TURN_OK,sikeres balra kanyar,,-48.85,31.59,9
+lidar_8m_s7_L8m_20261205_150249,lidar_8m,7,8,14.26,STOP_LINE_STOP,approach=N,0.789,-46.69,60.14,0.33
+lidar_8m_s7_L8m_20261205_150249,lidar_8m,7,8,16.05,LIDAR_STOP_FALSE,nincs SUMO auto a folyosoban (korlat/tabla gyanu),5.871,-47.02,52.79,27.85
+lidar_8m_s7_L8m_20261205_150249,lidar_8m,7,8,50.91,LEFT_TURN_OK,sikeres balra kanyar,,48.8,-34.37,9
+lidar_8m_s7_L8m_20261205_150249,lidar_8m,7,8,64.55,LANE_CHANGE_DONE,dir=RIGHT,,6.83,51.5,23.94
+lidar_8m_s7_L8m_20261205_150249,lidar_8m,7,8,98,LIDAR_STOP_REAL,"valos SUMO auto=11 (fwd=9.3m, lat=-0.4m)",7.959,54.2,-43.27,17.97
+lidar_8m_s7_L8m_20261205_150249,lidar_8m,7,8,118.5,LIDAR_STOP_FALSE,nincs SUMO auto a folyosoban (korlat/tabla gyanu),7.892,-42.9,24.42,19.39
+lidar_8m_s8_L8m_20261205_150911,lidar_8m,8,8,14.26,STOP_LINE_STOP,approach=N,0.789,-46.69,60.14,0.33
+lidar_8m_s8_L8m_20261205_150911,lidar_8m,8,8,16.2,LIDAR_STOP_FALSE,nincs SUMO auto a folyosoban (korlat/tabla gyanu),7.713,-46.88,55.52,6.3
+lidar_8m_s8_L8m_20261205_150911,lidar_8m,8,8,26.21,LEFT_TURN_OK,sikeres balra kanyar,,-34.37,41.22,9
+lidar_8m_s8_L8m_20261205_150911,lidar_8m,8,8,41.55,LIDAR_STOP_FALSE,nincs SUMO auto a folyosoban (korlat/tabla gyanu),7.969,42.94,-15.1,7.3
+lidar_8m_s8_L8m_20261205_150911,lidar_8m,8,8,100.3,LANE_CHANGE_CANCELLED,"dir=RIGHT, keson indulo savvaltas",,43.01,-28.05,13.36
+lidar_8m_s8_L8m_20261205_150911,lidar_8m,8,8,101.02,RED_LIGHT_STOP,status=RED,0.878,43.04,-29.62,0.57
+lidar_8m_s9_L8m_20261205_151505,lidar_8m,9,8,14.26,STOP_LINE_STOP,approach=N,0.789,-46.69,60.14,0.33
+lidar_8m_s9_L8m_20261205_151505,lidar_8m,9,8,16.15,LIDAR_STOP_FALSE,nincs SUMO auto a folyosoban (korlat/tabla gyanu),7.734,-46.88,55.58,8.44
+lidar_8m_s9_L8m_20261205_151505,lidar_8m,9,8,26.11,LEFT_TURN_OK,sikeres balra kanyar,,-34.49,41.27,9
+lidar_8m_s9_L8m_20261205_151505,lidar_8m,9,8,41.7,LIDAR_STOP_FALSE,nincs SUMO auto a folyosoban (korlat/tabla gyanu),7.958,42.92,-14.43,6.15
+lidar_8m_s9_L8m_20261205_151505,lidar_8m,9,8,60.46,LEFT_TURN_OK,sikeres balra kanyar,,54.98,-48.59,9
+lidar_8m_s9_L8m_20261205_151505,lidar_8m,9,8,91.49,STOP_LINE_STOP,approach=N,0.747,-46.69,60.1,0.34
+lidar_8m_s10_L8m_20261205_152101,lidar_8m,10,8,14.26,STOP_LINE_STOP,approach=N,0.789,-46.69,60.14,0.33
+lidar_8m_s10_L8m_20261205_152101,lidar_8m,10,8,16.25,LIDAR_STOP_FALSE,nincs SUMO auto a folyosoban (korlat/tabla gyanu),7.703,-46.88,55.34,7.73
+lidar_8m_s10_L8m_20261205_152101,lidar_8m,10,8,25.91,LEFT_TURN_OK,sikeres balra kanyar,,-34.62,41.31,9
+lidar_8m_s10_L8m_20261205_152101,lidar_8m,10,8,41.6,LIDAR_STOP_FALSE,nincs SUMO auto a folyosoban (korlat/tabla gyanu),7.94,42.93,-15.04,6.01
+lidar_8m_s10_L8m_20261205_152101,lidar_8m,10,8,60.31,LEFT_TURN_OK,sikeres balra kanyar,,54.98,-48.61,9
+lidar_8m_s10_L8m_20261205_152101,lidar_8m,10,8,84.1,LIDAR_STOP_FALSE,nincs SUMO auto a folyosoban (korlat/tabla gyanu),5.934,-29.33,103.53,23.94
+lidar_8m_s10_L8m_20261205_152101,lidar_8m,10,8,84.8,LANE_CHANGE_DONE,dir=RIGHT,,-31.65,102.87,2.15
+lidar_8m_s10_L8m_20261205_152101,lidar_8m,10,8,93.6,STOP_LINE_STOP,approach=N,0.762,-53.37,60.11,0.3
