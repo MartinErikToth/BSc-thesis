@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 11
+names: ['Balra kanyarodni tilos', 'Behajtani tilos', 'Elozni tilos', 'Jobbra kanyarodni tilos', 'Megfordulni tilos', 'STOP tabla', 'Sebessegkorlatozas 30', 'Sebessegkorlatozas 50', 'Sebessegkorlatozas 60', 'Veszelyes bal kanyar', 'Veszelyes jobb kanyar']
+
+roboflow:
+  workspace: martins-workspace-tlq7t
+  project: szakdolgozat-r3tcs
+  version: 7
+  license: Private
+  url: https://app.roboflow.com/martins-workspace-tlq7t/szakdolgozat-r3tcs/7
