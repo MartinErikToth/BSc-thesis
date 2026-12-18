@@ -6,6 +6,7 @@ import time
 import re
 import random
 import unicodedata
+import json
 from vehicle import Driver
 import numpy as np
 import cv2
@@ -83,9 +84,9 @@ def print_help():
     print("[UP]/[DOWN] - accelerate/slow down\n")
 
 
-# ==========================================
+
 # VEZETÉSI FUNKCIÓK (DRIVING)
-# ==========================================
+
 
 def set_autodrive(autodrive, has_camera, onoff):
     """Be- vagy kikapcsolja az önvezető módot, ellenőrizve a kamera meglétét."""
@@ -166,9 +167,7 @@ def check_keyboard(driver, keyboard, autodrive, has_camera, manual_steering):
             set_autodrive(autodrive, has_camera, True)
             pass
 
-# ==========================================
 # KÉPFELDOLGOZÁS (IMAGE PROCESSING)
-# ==========================================
 
 def color_diff(pixel, ref):
     """Kiszámítja a különbséget egy adott pixel és egy referencia szín (RGB) között."""
@@ -242,9 +241,9 @@ def process_camera_image(camera_width, camera_height, camera_fov, camera_image, 
     pos_yellow = float(sumx_yellow) / count_yellow if count_yellow > 0 else -1
     pos_white = float(sumx_white) / count_white if count_white > 0 else -1
     pos_edge = float(sumx_edge) / count_edge if count_edge > 0 else -1
-    # ========================================================
+    
     # 1. ÁLLAPOT (MEMÓRIA) FRISSÍTÉSE (Sáv meghatározása)
-    # ========================================================
+    
     if count_white > 0:
         # Ha látjuk a fehér osztóvonalat, a helyzete egyértelműen meghatározza a sávot:
         if pos_white > (camera_width / 2.0):
@@ -256,9 +255,9 @@ def process_camera_image(camera_width, camera_height, camera_fov, camera_image, 
     elif count_edge > 0:
         current_lane = "OUTER"      # Csak padkát látunk (pl. nagyon jobbra húztunk)
 
-    # ========================================================
+
     # 2. SÁVVÁLTÓ MANŐVER (Lágyított átvezetés)
-    # ========================================================
+
     if lane_change == "RIGHT":
         if current_lane != "OUTER":
             # Finoman eltolt célpont a fehér vonaltól jobbra
@@ -277,9 +276,9 @@ def process_camera_image(camera_width, camera_height, camera_fov, camera_image, 
                 target = camera_width * 0.40 
             return (target / camera_width - 0.5) * camera_fov
 
-    # ========================================================
+
     # 3. NORMÁL SÁVTARTÁS (Zárt láncú követés)
-    # ========================================================
+
     if current_lane == "INNER":
         # Sávközép keresése a belső sávban
         if count_yellow > 0 and count_white > 0:
@@ -400,7 +399,7 @@ def process_signs(width, height, image, priority_control=None, ego_pose=None, si
                     
                     print(f"[OBJEKTUM LÁTÓHATÁRON]: {label}")
     else:
-        # KRESZ táblák detektálása a végleges táblafelismerő modellel ('test.pt', 22. epoch)
+        # KRESZ táblák detektálása a végleges táblafelismerő modellel
         results_signs = yolo_model(img_bgr, verbose=False, imgsz=800)
         
         for result in results_signs:
@@ -518,9 +517,9 @@ def calculate_pure_pursuit(current_x, current_y, current_yaw, target_x, target_y
     return steering_angle, target_speed, False
     
     
-# ======================================================================
+
 # JELZŐLÁMPÁS CSOMÓPONT ÉS KANYARODÁSI KONSTANSOK
-# ======================================================================
+
 LIGHT_CENTER = (45.1, -44.9)
 LIGHT_APPROACH_RADIUS_M = 65.0  # Ennel tavolabb nem figyeljuk a lampat
 LIGHT_LANE_LATERAL_M = 12.5
@@ -848,9 +847,9 @@ def left_turn_exit_target(road_map, lane, x, y, lookahead_m=7.0):
             target[1] + right[1]*LEFT_TURN_LANE_RIGHT_BIAS_M)
 
 
-# ==========================================
+
 # ÜTKÖZÉSELKERÜLÉS (COLLISION DETECTION)
-# ==========================================
+
 
 # LiDAR akadályészlelés és SVD-alapú szalagkorlát-szűrés paraméterei
 LIDAR_CORRIDOR_HALF_WIDTH_M = 1.45
@@ -1007,9 +1006,9 @@ def process_lidar_data(sick_width, sick_range, sick_fov, sick_data, planned_stee
     return obstacle_angle
 
 
-# ==========================================
+
 # KIJELZŐK FRISSÍTÉSE (UPDATE DISPLAYS)
-# ==========================================
+
 
 
 def lidar_maneuver_speed_limit(distance_m, speed_kmh):
@@ -1097,9 +1096,9 @@ def update_radars(disp_front, disp_back, sick_data, sick_width, sick_fov, sick_b
                         disp_back.drawPixel(int(x), int(y))
 
 
-# ==========================================
+
 # PID SZABÁLYOZÓ (PID CONTROLLER)
-# ==========================================
+
 
 def applyPID(yellow_line_angle):
     """
@@ -1132,15 +1131,9 @@ def applyPID(yellow_line_angle):
     return KP * yellow_line_angle + KI * integral + KD * diff
 
 
-# ==========================================
 # FŐ CIKLUS (CORE FUNCTION)
-# ==========================================
-
-
-# ======================================================================
 # KERESZTEZODESI ELSOBBSEGADAS - Webots/SUMO forgalmi pillanatkep alapjan
-# ======================================================================
-import json
+
 
 # A supervisor ugyanebbe a 'controllers' konyvtarba irja a helyzetjelentest.
 PRIORITY_SNAPSHOT_PATH = os.path.join(
@@ -1463,10 +1456,7 @@ class JunctionPriorityController:
 
         return result
 
-
-# =============================================================
 # KÉTIRÁNYÚ SÁVVÁLTÁS ÉS FORGALMI RÉSELLENŐRZÉS
-# =============================================================
 MERGE_DURATION_S = 4.5
 MERGE_MAX_KMH = 24.0
 MERGE_START_MAX_KMH = 26.0
@@ -2363,9 +2353,7 @@ def drive_car(driver):
                         lidar_green_danger_frames = 0
                         lidar_maneuver_danger_frames = 0
 
-                    # =========================================================
                     # --- IRÁNYÍTÁS VÁLASZTÓ (PURE PURSUIT VAGY PID) ---
-                    # =========================================================
                     
                     if has_gps and has_iu and is_navigating_to_waypoint:
                         # Lampas jobb kanyar: 3 fazis, explicit folyamatos
